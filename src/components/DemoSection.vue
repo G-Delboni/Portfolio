@@ -48,7 +48,7 @@ function onArrow(event, step) {
 </script>
 
 <template>
-  <section id="demo" class="band on-stage" data-ui>
+  <section id="demo" class="band flush" data-ui>
     <div class="band-in">
       <div v-reveal class="lead">
         <h2>{{ t('demo.title') }}</h2>
@@ -125,12 +125,11 @@ function onArrow(event, step) {
 .band {
   background: var(--stage);
   color: var(--stage-ink);
-  padding: clamp(56px, 7vw, 104px) clamp(20px, 3vw, 40px);
+  padding: clamp(56px, 7vw, 104px) var(--m);
 }
 
 .band-in {
-  max-width: 1080px;
-  margin-inline: auto;
+  max-width: 1180px;
   display: grid;
   grid-template-columns: 5fr 6fr;
   gap: clamp(32px, 5vw, 72px);
@@ -229,7 +228,7 @@ function onArrow(event, step) {
   background: var(--stage-accent);
   color: var(--stage-accent-ink);
   padding: 0.1em 0.6em;
-  font-weight: 600;
+  font-weight: 700;
   margin-right: 0.5em;
 }
 
@@ -260,14 +259,6 @@ dd {
   max-width: 56ch;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .cases button:not([aria-pressed='true']):hover {
@@ -277,14 +268,16 @@ dd {
 
 /* as falas entram uma depois da outra, e o veredito fecha */
 @media (prefers-reduced-motion: no-preference) {
-  .chat p {
-    animation: say 320ms var(--ease-out) both;
-    animation-delay: calc(var(--i) * 180ms);
+  /* a conversa só começa quando a coluna entra na tela; a cada troca de caso, recomeça */
+  .talk.is-in .chat p {
+    animation: say 520ms var(--ease-expo) both;
+    animation-delay: calc(120ms + var(--i) * 160ms);
   }
 
-  .chat .verdict {
-    animation: stamp var(--t-ui) var(--ease-in-out) 520ms both;
+  .talk.is-in .chat .verdict {
+    animation: stamp 320ms var(--ease-in-out) 680ms both;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

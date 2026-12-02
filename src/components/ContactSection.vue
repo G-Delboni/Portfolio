@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { profile } from '../data/profile'
 import { useI18n } from '../i18n'
 
-const { t, tr } = useI18n()
+const { t } = useI18n()
 
 // permite quebrar o endereço só antes do @, nunca no meio de uma palavra
 const [user, domain] = profile.email.split('@')
@@ -24,12 +24,12 @@ async function copyEmail() {
 </script>
 
 <template>
-  <!-- o palco se fecha: a única seção que ocupa a largura inteira -->
-  <section id="contact" class="contact band on-stage">
+  <!-- o campo escuro se fecha a página, na largura inteira -->
+  <section id="contact" class="contact band">
     <h2 v-reveal>{{ t('contact.title') }}</h2>
     <p v-reveal="1" class="say">{{ t('contact.text') }}</p>
 
-    <div class="reach">
+    <div v-reveal="2" class="reach">
       <a class="mail" :href="`mailto:${profile.email}`">{{ user }}<wbr />@{{ domain }}</a>
       <button type="button" class="copy" :class="{ done: copied }" @click="copyEmail">
         <span>{{ t('contact.copy') }}</span>
@@ -38,7 +38,7 @@ async function copyEmail() {
       <span class="sr-only" role="status">{{ copied ? t('contact.copied') : '' }}</span>
     </div>
 
-    <div v-reveal="2" class="ends">
+    <div v-reveal="3" class="ends">
       <p>
         <a
           v-for="link in profile.links"
@@ -48,7 +48,6 @@ async function copyEmail() {
           rel="noopener noreferrer"
           >{{ link.label }}</a
         >
-        <span>{{ tr(profile.location) }}</span>
       </p>
       <p class="cost">{{ t('footer.cost') }}</p>
     </div>
@@ -59,7 +58,7 @@ async function copyEmail() {
 .contact {
   background: var(--stage);
   color: var(--stage-ink);
-  padding: clamp(64px, 9vw, 128px) clamp(20px, 4.2vw, 64px) clamp(24px, 3vw, 40px);
+  padding: clamp(64px, 9vw, 128px) var(--m) clamp(24px, 3vw, 40px);
   scroll-margin-top: 0;
 }
 
@@ -74,11 +73,16 @@ async function copyEmail() {
   width: fit-content;
   font-size: clamp(1.5rem, 0.6rem + 4.2vw, 4.4rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.12em;
+  text-decoration-thickness: 2px;
   transform-origin: left center;
-  transition: color var(--t-hover) ease;
+  transition:
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-ui) var(--ease-out);
 }
 
 .reach {
@@ -97,7 +101,7 @@ async function copyEmail() {
   padding: 0.6em 1.1em;
   font-size: var(--step-note);
   font-weight: 500;
-  transition: background-color var(--t-hover) ease;
+  transition: background-color var(--t-hover) var(--ease-out);
 }
 
 .copy span {
@@ -112,7 +116,7 @@ async function copyEmail() {
   place-items: center;
   background: var(--stage-accent);
   color: var(--stage-accent-ink);
-  font-weight: 600;
+  font-weight: 700;
   transform: translateY(100%);
 }
 
@@ -122,15 +126,6 @@ async function copyEmail() {
 
 .copy.done span + span {
   transform: none;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -159,7 +154,7 @@ async function copyEmail() {
 
 @media (hover: hover) and (pointer: fine) {
   .mail:hover {
-    color: var(--stage-accent);
+    text-decoration-color: currentColor;
   }
 
   .copy:hover {

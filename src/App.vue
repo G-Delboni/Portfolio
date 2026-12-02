@@ -1,13 +1,11 @@
 <script setup>
 import TopBar from './components/TopBar.vue'
 import HeroSection from './components/HeroSection.vue'
-import ExperienceSection from './components/ExperienceSection.vue'
-import EducationSection from './components/EducationSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
+import HowStrip from './components/HowStrip.vue'
 import DemoSection from './components/DemoSection.vue'
+import ExperienceSection from './components/ExperienceSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
-import PrinciplesSection from './components/PrinciplesSection.vue'
-import NowSection from './components/NowSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import { useSectionTracking } from './nav'
 
@@ -16,42 +14,48 @@ useSectionTracking()
 
 <template>
   <div id="top">
-    <TopBar />
-    <main class="read">
+    <div class="opening">
+      <TopBar />
       <HeroSection />
-      <ExperienceSection />
-      <EducationSection />
+    </div>
+    <main class="read">
       <ProjectsSection />
-      <NowSection />
+      <HowStrip />
       <DemoSection />
+      <ExperienceSection />
       <SkillsSection />
-      <PrinciplesSection />
       <ContactSection />
     </main>
   </div>
 </template>
 
 <style>
-/* uma coluna só, de cima para baixo; a página tem uma única rolagem */
-.read > * {
-  width: min(var(--measure), 100% - 40px);
-  margin-inline: auto;
+/* a abertura ocupa a primeira tela; as margens externas são as mesmas em toda a página */
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-inline: var(--m);
 }
 
 .read > section {
   margin-top: var(--section-gap);
-  scroll-margin-top: 72px;
+  scroll-margin-top: 24px;
 }
 
-/* as duas faixas que ocupam a largura inteira: demonstração e contato */
+/* campos de largura inteira, colados um no outro: projetos, faixa e demonstração */
+.read > .flush {
+  margin-top: 0;
+  scroll-margin-top: 0;
+}
+
+/* as seções de leitura ficam em coluna estreita, na mesma margem esquerda da abertura */
+.read > section:not(.band):not(.flush) {
+  max-width: calc(var(--measure) + 2 * var(--m));
+  padding-inline: var(--m);
+}
+
 .read > .band {
   width: 100%;
-}
-
-@media (max-width: 720px) {
-  .read > section {
-    margin-top: 88px;
-    scroll-margin-top: 16px;
-  }
 }
 </style>
