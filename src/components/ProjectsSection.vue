@@ -15,12 +15,12 @@ function third(project) {
 <template>
   <section id="projects" class="projects flush" aria-labelledby="projects-title">
     <div class="sec-head">
-      <h2 id="projects-title">{{ t('projects.title') }}</h2>
+      <h2 id="projects-title" v-reveal>{{ t('projects.title') }}</h2>
     </div>
 
     <article v-for="project in featured" :id="project.id" :key="project.id" class="row">
       <div class="grid">
-        <h3 class="pname">
+        <h3 v-reveal class="pname">
           {{ project.name }}
           <span class="state">
             {{ tr(project.state) }}
@@ -31,17 +31,17 @@ function third(project) {
           </span>
         </h3>
 
-        <p v-if="project.text" class="field solo">{{ tr(project.text) }}</p>
+        <p v-if="project.text" v-reveal="1" class="field solo">{{ tr(project.text) }}</p>
         <template v-else>
-          <div class="field problem">
+          <div v-reveal="1" class="field problem">
             <span class="label">{{ t('projects.problem') }}</span>
             {{ tr(project.problem) }}
           </div>
-          <div class="field system">
+          <div v-reveal="2" class="field system">
             <span class="label">{{ t('projects.system') }}</span>
             {{ tr(project.system) }}
           </div>
-          <div class="field third">
+          <div v-reveal="3" class="field third">
             <span class="dot" aria-hidden="true"></span>
             <p>
               <span class="label">{{ t(`projects.${third(project).label}`) }}</span>
@@ -53,11 +53,11 @@ function third(project) {
     </article>
 
     <div class="more">
-      <h3>{{ t('projects.more') }}</h3>
+      <h3 v-reveal>{{ t('projects.more') }}</h3>
       <ul>
-        <li v-for="item in moreCode" :key="item.name">
-          <a :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
-          <span>{{ tr(item.line) }}</span>
+        <li v-for="(item, index) in moreCode" :key="item.name">
+          <a v-reveal="index" :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
+          <span v-reveal="index">{{ tr(item.line) }}</span>
         </li>
       </ul>
     </div>
@@ -90,18 +90,15 @@ h2 {
 .row {
   padding: clamp(28px, 4vw, 56px) var(--m);
   scroll-margin-top: 0;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--t-ui) var(--ease-out);
 }
 
 .row:nth-of-type(odd) {
   background: var(--stage-2);
 }
 
-.row:hover {
-  background: var(--stage-hover);
-}
-
 .pname {
+  transition: transform var(--t-ui) var(--ease-out);
   grid-column: 1 / 5;
   font-size: clamp(32px, 4vw, 56px);
   line-height: 1.05;
@@ -184,18 +181,17 @@ h2 {
   align-items: baseline;
   gap: 4px 28px;
   padding: 18px var(--m);
-  transition: background-color 0.2s ease;
+  transition: background-color var(--t-ui) var(--ease-out);
 }
 
 .more li:nth-child(odd) {
   background: var(--stage-2);
 }
 
-.more li:hover {
-  background: var(--stage-hover);
-}
-
 .more li a {
+  transition:
+    transform var(--t-ui) var(--ease-out),
+    text-decoration-color var(--t-hover) ease;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(20px, 2vw, 26px);
@@ -205,6 +201,22 @@ h2 {
 .more li span {
   color: var(--stage-muted);
   font-size: 15px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover,
+  .more li:hover {
+    background: var(--stage-hover);
+  }
+
+  /* nas linhas com link, o nome dá um passo à direita */
+  .row:has(.state a):hover .pname {
+    transform: translateX(5px);
+  }
+
+  .more li:hover a {
+    transform: translateX(4px);
+  }
 }
 
 @media (max-width: 760px) {

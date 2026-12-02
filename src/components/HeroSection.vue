@@ -165,16 +165,88 @@ h1 span {
   gap: clamp(18px, 2.4vw, 36px);
 }
 
-/* o ensō aparece uma única vez, com opacidade; o texto não espera por ele */
+/* Abertura: o texto entra em sequência curta (tudo em menos de 1s) e o ensō é pintado
+   por uma máscara cônica que varre o traço, uma única vez por carregamento. */
 @media (prefers-reduced-motion: no-preference) {
-  .enso {
-    animation: appear 600ms ease-out both;
+  h1,
+  .role,
+  .phrase,
+  .avail,
+  .links {
+    animation: rise 600ms var(--ease-expo) backwards;
+  }
+
+  .role {
+    animation-delay: 70ms;
+  }
+
+  .phrase {
+    animation-delay: 140ms;
+  }
+
+  .avail {
+    animation-delay: 210ms;
+  }
+
+  .links {
+    animation-delay: 280ms;
+  }
+
+  /* sem @property (e animação de propriedade registrada) o ensō aparece inteiro */
+  @supports (transition-behavior: allow-discrete) {
+    /* o traço começa na ponta carregada, no alto à direita (~40°), e segue no sentido
+       horário até a cauda seca no alto, com os respingos por último */
+    .enso {
+      -webkit-mask-image: conic-gradient(
+        from 40deg at 50% 50%,
+        #000 calc(var(--sweep) - 12deg),
+        transparent var(--sweep)
+      );
+      mask-image: conic-gradient(
+        from 40deg at 50% 50%,
+        #000 calc(var(--sweep) - 12deg),
+        transparent var(--sweep)
+      );
+      animation:
+        enso-draw 1600ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both,
+        enso-unmask 1ms linear 1750ms forwards;
+    }
+
+    .kana {
+      animation: kana-in 500ms var(--ease-out) 1750ms backwards;
+    }
   }
 }
 
-@keyframes appear {
+@keyframes rise {
   from {
     opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes enso-draw {
+  from {
+    --sweep: 0deg;
+  }
+
+  to {
+    --sweep: 375deg;
+  }
+}
+
+/* terminado o traço, a máscara sai de cena */
+@keyframes enso-unmask {
+  to {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@keyframes kana-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

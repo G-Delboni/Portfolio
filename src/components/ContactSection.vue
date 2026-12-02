@@ -29,7 +29,7 @@ async function copyEmail() {
     <h2 v-reveal>{{ t('contact.title') }}</h2>
     <p v-reveal="1" class="say">{{ t('contact.text') }}</p>
 
-    <div class="reach">
+    <div v-reveal="2" class="reach">
       <a class="mail" :href="`mailto:${profile.email}`">{{ user }}<wbr />@{{ domain }}</a>
       <button type="button" class="copy" :class="{ done: copied }" @click="copyEmail">
         <span>{{ t('contact.copy') }}</span>
@@ -38,7 +38,7 @@ async function copyEmail() {
       <span class="sr-only" role="status">{{ copied ? t('contact.copied') : '' }}</span>
     </div>
 
-    <div v-reveal="2" class="ends">
+    <div v-reveal="3" class="ends">
       <p>
         <a
           v-for="link in profile.links"
@@ -75,9 +75,14 @@ async function copyEmail() {
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.05;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.12em;
+  text-decoration-thickness: 2px;
   transform-origin: left center;
-  transition: color var(--t-hover) ease;
+  transition:
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-ui) var(--ease-out);
 }
 
 .reach {
@@ -96,7 +101,7 @@ async function copyEmail() {
   padding: 0.6em 1.1em;
   font-size: var(--step-note);
   font-weight: 500;
-  transition: background-color var(--t-hover) ease;
+  transition: background-color var(--t-hover) var(--ease-out);
 }
 
 .copy span {
@@ -149,9 +154,7 @@ async function copyEmail() {
 
 @media (hover: hover) and (pointer: fine) {
   .mail:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.12em;
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
   }
 
   .copy:hover {

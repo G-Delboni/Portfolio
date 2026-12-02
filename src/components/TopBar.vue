@@ -78,6 +78,17 @@ nav a {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--t-hover) var(--ease-out),
+    text-decoration-color var(--t-hover) var(--ease-out);
+}
+
+.lang span {
+  transition: color var(--t-hover) var(--ease-out);
 }
 
 .lang .on {
@@ -85,13 +96,24 @@ nav a {
   font-weight: 700;
 }
 
+/* a barra entra com um fade simples ao carregar */
+@media (prefers-reduced-motion: no-preference) {
+  .topbar {
+    animation: bar-in 400ms ease-out backwards;
+  }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .theme:hover,
   .lang:hover {
     color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
+    text-decoration-color: currentColor;
   }
 }
 

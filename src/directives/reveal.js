@@ -16,9 +16,24 @@ function getObserver() {
                 }
               }
             },
-            { rootMargin: '0px 0px -12% 0px', threshold: 0.1 },
+            { rootMargin: '0px 0px -4% 0px', threshold: 0.15 },
           )
         : null
+
+    // um salto rápido por âncora pode pular partes sem que cruzem a tela:
+    // ao fim da rolagem, o que ficou para cima é revelado
+    window.addEventListener(
+      'scrollend',
+      () => {
+        document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
+          if (el.getBoundingClientRect().bottom < 0) {
+            el.classList.add('is-in')
+            observer?.unobserve(el)
+          }
+        })
+      },
+      { passive: true },
+    )
   }
   return observer
 }

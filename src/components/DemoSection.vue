@@ -268,14 +268,16 @@ dd {
 
 /* as falas entram uma depois da outra, e o veredito fecha */
 @media (prefers-reduced-motion: no-preference) {
-  .chat p {
-    animation: say 320ms var(--ease-out) both;
-    animation-delay: calc(var(--i) * 180ms);
+  /* a conversa só começa quando a coluna entra na tela; a cada troca de caso, recomeça */
+  .talk.is-in .chat p {
+    animation: say 520ms var(--ease-expo) both;
+    animation-delay: calc(120ms + var(--i) * 160ms);
   }
 
-  .chat .verdict {
-    animation: stamp var(--t-ui) var(--ease-in-out) 520ms both;
+  .talk.is-in .chat .verdict {
+    animation: stamp 320ms var(--ease-in-out) 680ms both;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

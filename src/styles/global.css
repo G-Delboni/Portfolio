@@ -43,8 +43,10 @@
   --t-hover: 180ms;
   --t-ui: 240ms;
   --t-scene: 400ms;
-  --stagger-line: 90ms;
+  --stagger-line: 80ms;
   --stagger-item: 60ms;
+  --reveal-dist: 18px;
+  --reveal-cap: 450ms;
 }
 
 /* tema escuro: o campo de projetos sobe um degrau de tom */
@@ -200,20 +202,31 @@ code {
   }
 }
 
-/* entradas: cada parte chega uma vez, em ordem de leitura */
+/* ângulo da varredura que pinta o ensō (ver HeroSection) */
+@property --sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* entradas: cada parte chega uma vez, em ordem de leitura. É uma animação (não uma
+   transição), então não tira o hover nem outras transições do próprio elemento. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  [data-reveal]:not(.is-in) {
     opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 700ms var(--ease-out),
-      transform 700ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * var(--stagger-line));
+    transform: translateY(var(--reveal-dist));
   }
 
   [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
+    animation: reveal-in 760ms var(--ease-expo) backwards;
+    animation-delay: min(calc(var(--i, 0) * var(--stagger-line)), var(--reveal-cap));
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-dist));
   }
 }
 
