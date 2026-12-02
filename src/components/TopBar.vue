@@ -11,7 +11,7 @@ const { current } = useCurrentSection()
 </script>
 
 <template>
-  <header class="bar">
+  <header class="topbar">
     <a class="brand" href="#top"><LogoMark />Gabriel Delboni</a>
 
     <nav :aria-label="t('nav.sections')">
@@ -19,100 +19,90 @@ const { current } = useCurrentSection()
         v-for="id in navItems"
         :key="id"
         :href="`#${id}`"
-        :class="{ current: current === id }"
+        :class="{ keep: id === 'contact' }"
         :aria-current="current === id ? 'true' : undefined"
         ><RollText :text="t(`nav.${id}`)"
       /></a>
-    </nav>
-
-    <div class="prefs">
-      <button type="button" :aria-label="t('lang.switch')" @click="toggleLocale">
-        <span :class="{ on: locale === 'pt' }">PT</span>
-        <span aria-hidden="true"> · </span>
+      <button type="button" class="lang" :aria-label="t('lang.switch')" @click="toggleLocale">
         <span :class="{ on: locale === 'en' }">EN</span>
+        <span aria-hidden="true"> / </span>
+        <span :class="{ on: locale === 'pt' }">PT</span>
       </button>
-      <button type="button" @click="toggleTheme">
+      <button
+        type="button"
+        class="theme"
+        :aria-label="theme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')"
+        @click="toggleTheme"
+      >
         {{ theme === 'dark' ? t('theme.toLight') : t('theme.toDark') }}
       </button>
-    </div>
+    </nav>
   </header>
 </template>
 
 <style scoped>
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 28px;
-  padding: 14px clamp(20px, 3vw, 40px);
-  background: var(--bg);
-  font-size: var(--step-note);
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 22px;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  margin-right: auto;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  align-items: center;
+  gap: 4px clamp(16px, 2.4vw, 36px);
 }
 
 nav a {
   text-decoration: none;
-  color: var(--muted);
-  transition: color var(--t-hover) ease;
 }
 
-nav a.current {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.prefs {
-  display: flex;
-  gap: 20px;
-}
-
-.prefs button {
+.lang,
+.theme {
   background: none;
-  padding: 4px 0;
+  padding: 0;
   font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--muted);
-  transition: color var(--t-hover) ease;
 }
 
-.prefs .on {
+.lang .on {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  nav a:hover,
-  .prefs button:hover {
+  .theme:hover,
+  .lang:hover {
     color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
 }
 
-/* celular: a barra deixa de acompanhar a rolagem e o menu desce para a segunda linha */
-@media (max-width: 720px) {
-  .bar {
-    position: static;
+@media (max-width: 760px) {
+  nav {
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
-  nav {
-    order: 3;
-    width: 100%;
-    gap: 4px 20px;
+  nav a:not(.keep) {
+    display: none;
   }
 }
 </style>

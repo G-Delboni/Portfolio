@@ -1,7 +1,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 
 // Seções da barra do topo, na ordem da página.
-export const navItems = ['experience', 'projects', 'now', 'demo', 'contact']
+export const navItems = ['projects', 'how', 'demo', 'experience', 'contact']
 
 // Qual seção está sendo lida, para a barra marcar onde a pessoa está.
 const current = ref('')

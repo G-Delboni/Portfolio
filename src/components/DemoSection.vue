@@ -48,7 +48,7 @@ function onArrow(event, step) {
 </script>
 
 <template>
-  <section id="demo" class="band on-stage" data-ui>
+  <section id="demo" class="band flush" data-ui>
     <div class="band-in">
       <div v-reveal class="lead">
         <h2>{{ t('demo.title') }}</h2>
@@ -125,12 +125,11 @@ function onArrow(event, step) {
 .band {
   background: var(--stage);
   color: var(--stage-ink);
-  padding: clamp(56px, 7vw, 104px) clamp(20px, 3vw, 40px);
+  padding: clamp(56px, 7vw, 104px) var(--m);
 }
 
 .band-in {
-  max-width: 1080px;
-  margin-inline: auto;
+  max-width: 1180px;
   display: grid;
   grid-template-columns: 5fr 6fr;
   gap: clamp(32px, 5vw, 72px);
@@ -229,7 +228,7 @@ function onArrow(event, step) {
   background: var(--stage-accent);
   color: var(--stage-accent-ink);
   padding: 0.1em 0.6em;
-  font-weight: 600;
+  font-weight: 700;
   margin-right: 0.5em;
 }
 
@@ -260,14 +259,6 @@ dd {
   max-width: 56ch;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .cases button:not([aria-pressed='true']):hover {

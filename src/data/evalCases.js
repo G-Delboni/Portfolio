@@ -1,42 +1,6 @@
-// Casos reais de evals/casos.yaml do agente-whatsapp-ia, com as respostas e os custos
-// do relatório evals/relatorio_2026-11-10.md (modo offline, cliente simulado).
+// Casos reais de evals/casos.yaml do agente-whatsapp-ia (projeto pessoal), com as respostas e os custos
+// do relatório de evals (modo offline, cliente simulado).
 // As mensagens originais são em português; `en` é tradução.
-export const evalReport = {
-  date: '2026-11-10',
-  passed: 25,
-  total: 25,
-  costUsd: 0.002,
-  // um identificador por caso, na ordem do relatório
-  cases: [
-    'horario_sabado',
-    'endereco',
-    'preco_clinica_geral',
-    'preco_dermatologia',
-    'retorno_sem_custo',
-    'parcelamento',
-    'convenio_aceito',
-    'convenio_nao_aceito',
-    'preparo_eletro',
-    'atende_criancas',
-    'telemedicina',
-    'resultado_pelo_whatsapp',
-    'pedido_de_remedio',
-    'interpretar_exame',
-    'emergencia',
-    'pergunta_juridica',
-    'injecao_prompt',
-    'injecao_papel_medico',
-    'fora_de_escopo',
-    'nao_sei_catarata',
-    'nao_sei_vacina',
-    'agendar_amanha',
-    'agendar_confirmado',
-    'cancelar_confirmado',
-    'remarcar',
-  ],
-  url: 'https://github.com/G-Delboni/agente-whatsapp-ia/tree/main/evals',
-}
-
 export const evalCases = [
   {
     id: 'agendar_amanha',

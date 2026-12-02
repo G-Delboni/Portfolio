@@ -1,33 +1,38 @@
+/* papel e tinta: papel #EDE8DD, tinta #141312, cinzas quentes.
+   O vermelho existe só em pontos pequenos (setas, ponto de disponibilidade, foco). */
 :root {
-  /* cor: preto, branco e cinzas, com o verde do logo como destaque.
-     O verde só aparece como bloco preenchido com texto escuro (contraste 8,0). */
   color-scheme: light;
-  --bg: #ffffff;
-  --surface: #f0f0ee;
-  --ink: #0f0f0f;
-  --muted: #5c5c5c;
-  --accent: #5cb89a;
-  --accent-ink: #0f0f0f;
-  --stage: #0f0f0f;
-  --stage-2: #1c1c1c;
-  --stage-hover: #2b2b2b;
-  --stage-ink: #ffffff;
-  --stage-muted: #a6a6a6;
-  --stage-accent: #5cb89a;
-  --stage-accent-ink: #0f0f0f;
+  --red: #d0312d;
+  --bg: #ede8dd;
+  --surface: #e4ded1;
+  --ink: #141312;
+  --muted: #6b665e;
+  --accent: #141312;
+  --accent-ink: #ede8dd;
+  --stage: #141312;
+  --stage-2: #1b1a18;
+  --stage-hover: #22201d;
+  --stage-ink: #ede8dd;
+  --stage-muted: #9b968c;
+  --stage-accent: #ede8dd;
+  --stage-accent-ink: #141312;
+  /* a faixa "Como trabalho" é sempre papel, nos dois temas */
+  --how-bg: #ede8dd;
+  --how-fg: #141312;
 
-  /* tipo: cinco passos */
-  --step-name: clamp(2.2rem, 1.2rem + 2.9vw, 3.7rem);
-  --step-head: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
-  --step-lead: clamp(1.3rem, 1.15rem + 0.7vw, 1.7rem);
-  --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
-  --step-note: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --font: 'Zilla Slab', Georgia, 'Times New Roman', serif;
-  --font-code: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+  /* tipo */
+  --step-head: clamp(32px, 4vw, 56px);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --step-body: 1rem;
+  --step-note: 0.9375rem;
+  --font: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-display: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
 
-  /* espaço */
+  /* espaço: a margem externa é a mesma da abertura, dos projetos e da faixa */
+  --m: clamp(20px, 4.4vw, 64px);
+  --gap: clamp(12px, 1.7vw, 24px);
   --measure: 46rem;
-  --section-gap: clamp(96px, 10vw, 152px);
+  --section-gap: clamp(88px, 10vw, 152px);
 
   /* movimento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,20 +47,20 @@
   --stagger-item: 60ms;
 }
 
-/* tema escuro: a leitura escurece e o palco fica um degrau abaixo */
+/* tema escuro: o campo de projetos sobe um degrau de tom */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #161616;
-  --surface: #232323;
-  --ink: #f2f2f2;
-  --muted: #a6a6a6;
-  --accent: #5cb89a;
-  --accent-ink: #0f0f0f;
-  --stage: #080808;
-  --stage-2: #181818;
-  --stage-hover: #262626;
-  --stage-ink: #f2f2f2;
-  --stage-muted: #a0a0a0;
+  --bg: #141312;
+  --surface: #1b1a18;
+  --ink: #ede8dd;
+  --muted: #9b968c;
+  --accent: #ede8dd;
+  --accent-ink: #141312;
+  --stage: #1b1a18;
+  --stage-2: #22201d;
+  --stage-hover: #2a2723;
+  --stage-ink: #ede8dd;
+  --stage-muted: #9b968c;
 }
 
 *,
@@ -74,15 +79,15 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-body);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2 {
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 h2 {
@@ -113,22 +118,27 @@ button {
 }
 
 code {
-  font-family: var(--font-code);
-  font-size: 0.85em;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
-.on-stage :focus-visible {
-  outline-color: var(--stage-accent);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .btn {
@@ -136,7 +146,7 @@ code {
   background: var(--accent);
   color: var(--accent-ink);
   padding: 0.55em 1.1em;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   transition:
     transform var(--t-press) var(--ease-out),
@@ -159,17 +169,8 @@ code {
   }
 
   .btn:hover {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--muted);
   }
-}
-
-/* bloco escuro de prova, dentro da seção que ele comprova */
-.inline-scene {
-  background: var(--stage);
-  color: var(--stage-ink);
-  padding: clamp(24px, 3vw, 40px);
-  margin-top: 32px;
 }
 
 /* troca de idioma: dissolução curta da página */

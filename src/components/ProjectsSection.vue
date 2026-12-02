@@ -1,69 +1,234 @@
 <script setup>
-import { projects as all } from '../data/projects'
+import { featured, moreCode } from '../data/projects'
 import { useI18n } from '../i18n'
 
 const { t, tr } = useI18n()
 
-const projects = all.filter((project) => project.featured !== false)
+// o terceiro campo de cada projeto: Estado (Íris) ou Resultado (Nyx)
+function third(project) {
+  if (project.status) return { label: 'status', text: project.status }
+  if (project.result) return { label: 'result', text: project.result }
+  return null
+}
 </script>
 
 <template>
-  <section id="projects">
-    <h2 v-reveal>{{ t('projects.title') }}</h2>
+  <section id="projects" class="projects flush" aria-labelledby="projects-title">
+    <div class="sec-head">
+      <h2 id="projects-title">{{ t('projects.title') }}</h2>
+    </div>
 
-    <ul class="ledger">
-      <li v-for="(project, index) in projects" :key="project.name" v-reveal="1 + index">
-        <a :href="project.url" target="_blank" rel="noopener noreferrer">
-          <span class="name">{{ project.name }}</span>
-          <span class="kind">{{ tr(project.kind) }}</span>
-          <span class="note state">{{ tr(project.state) }}</span>
-        </a>
-      </li>
-    </ul>
+    <article v-for="project in featured" :id="project.id" :key="project.id" class="row">
+      <div class="grid">
+        <h3 class="pname">
+          {{ project.name }}
+          <span class="state">
+            {{ tr(project.state) }}
+            <template v-if="project.url">
+              ·
+              <a :href="project.url" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </template>
+          </span>
+        </h3>
+
+        <p v-if="project.text" class="field solo">{{ tr(project.text) }}</p>
+        <template v-else>
+          <div class="field problem">
+            <span class="label">{{ t('projects.problem') }}</span>
+            {{ tr(project.problem) }}
+          </div>
+          <div class="field system">
+            <span class="label">{{ t('projects.system') }}</span>
+            {{ tr(project.system) }}
+          </div>
+          <div class="field third">
+            <span class="dot" aria-hidden="true"></span>
+            <p>
+              <span class="label">{{ t(`projects.${third(project).label}`) }}</span>
+              {{ tr(third(project).text) }}
+            </p>
+          </div>
+        </template>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>{{ t('projects.more') }}</h3>
+      <ul>
+        <li v-for="item in moreCode" :key="item.name">
+          <a :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
+          <span>{{ tr(item.line) }}</span>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 
 <style scoped>
-/* as linhas chegam uma a uma, mais juntas que parágrafos */
-li {
-  --stagger-line: var(--stagger-item);
+.projects {
+  background: var(--stage);
+  color: var(--stage-ink);
+  padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 80px);
 }
 
-a {
+.sec-head {
+  padding-inline: var(--m);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+h2 {
+  margin-bottom: 0;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 42% 1fr;
-  gap: 0 16px;
-  align-items: baseline;
-  padding: 12px 0;
-  text-decoration: none;
-  transition: opacity var(--t-hover) ease;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 18px;
 }
 
-.name {
-  font-weight: 600;
+.row {
+  padding: clamp(28px, 4vw, 56px) var(--m);
+  scroll-margin-top: 0;
+  transition: background-color 0.2s ease;
 }
 
-.kind {
-  font-size: var(--step-note);
+.row:nth-of-type(odd) {
+  background: var(--stage-2);
+}
+
+.row:hover {
+  background: var(--stage-hover);
+}
+
+.pname {
+  grid-column: 1 / 5;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
 }
 
 .state {
-  grid-column: 2;
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--stage-muted);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ledger:hover a:not(:hover) {
-    opacity: 0.45;
+.state a {
+  color: var(--stage-ink);
+}
+
+.field {
+  font-size: 16px;
+}
+
+.problem {
+  grid-column: 5 / 9;
+}
+
+.system {
+  grid-column: 9 / 13;
+}
+
+.third {
+  grid-column: 5 / 13;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.third .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+  transform: translateY(-1px);
+}
+
+.solo {
+  grid-column: 5 / 11;
+  font-size: 17px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stage-muted);
+}
+
+.more {
+  padding: clamp(48px, 6vw, 88px) var(--m) 0;
+}
+
+.more h3 {
+  font-size: clamp(22px, 2.4vw, 32px);
+  margin-bottom: 20px;
+}
+
+.more ul {
+  margin-inline: calc(var(--m) * -1);
+}
+
+.more li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 18px var(--m);
+  transition: background-color 0.2s ease;
+}
+
+.more li:nth-child(odd) {
+  background: var(--stage-2);
+}
+
+.more li:hover {
+  background: var(--stage-hover);
+}
+
+.more li a {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 26px);
+  color: var(--stage-ink);
+}
+
+.more li span {
+  color: var(--stage-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    row-gap: 20px;
+  }
+
+  .pname,
+  .problem,
+  .system,
+  .third,
+  .solo {
+    grid-column: 1 / -1;
+  }
+
+  .solo {
+    font-size: 16px;
   }
 }
 
-@media (max-width: 480px) {
-  a {
-    grid-template-columns: 1fr;
-  }
-
-  .state {
-    grid-column: 1;
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .more li {
+    transition: none;
   }
 }
 </style>

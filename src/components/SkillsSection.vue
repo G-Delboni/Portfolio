@@ -22,17 +22,17 @@ const { t, tr } = useI18n()
 li {
   --stagger-line: var(--stagger-item);
   display: grid;
-  grid-template-columns: 11ch 1fr;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
   gap: 4px 16px;
   align-items: baseline;
   padding: 9px 0;
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   li {
     grid-template-columns: 1fr;
   }

@@ -1,15 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { education } from '../data/education'
 import { experience } from '../data/experience'
-import NumbersScene from './NumbersScene.vue'
 import { useI18n } from '../i18n'
-import { useSeen } from '../seen'
 
 const { t, tr } = useI18n()
-
-// os números contam quando o bloco aparece na tela
-const inline = ref(null)
-const inlineSeen = useSeen(inline)
 </script>
 
 <template>
@@ -19,14 +13,18 @@ const inlineSeen = useSeen(inline)
     <article v-for="item in experience" :key="item.company">
       <h3 v-reveal="1">{{ tr(item.role) }}</h3>
       <p v-reveal="1" class="note when">{{ item.company }} · {{ tr(item.period) }}</p>
-      <p v-for="(paragraph, index) in item.paragraphs" :key="index" v-reveal="2 + index">
-        {{ tr(paragraph) }}
-      </p>
     </article>
 
-    <div ref="inline" class="inline-scene on-stage">
-      <NumbersScene :active="inlineSeen" />
-    </div>
+    <h3 v-reveal="2" class="sub">{{ t('education.title') }}</h3>
+    <ul class="rows">
+      <li v-for="(item, index) in education" :key="index" v-reveal="3 + index">
+        <span>
+          <strong>{{ tr(item.title) }}</strong>
+          <span v-if="item.place" class="note place">{{ tr(item.place) }}</span>
+        </span>
+        <span class="note end">{{ tr(item.when) }}</span>
+      </li>
+    </ul>
   </section>
 </template>
 
@@ -38,10 +36,39 @@ h3 {
 }
 
 .when {
-  margin: 6px 0 20px;
+  margin-top: 6px;
 }
 
-p + p {
-  margin-top: 16px;
+.sub {
+  margin-top: 48px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.place {
+  display: block;
+}
+
+.end {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .end {
+    white-space: normal;
+  }
 }
 </style>
